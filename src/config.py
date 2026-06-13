@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 30
     JWT_REFRESH_EXPIRE_DAYS: int = 7
+    LOG_FORMAT: str = "console"
 
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
 

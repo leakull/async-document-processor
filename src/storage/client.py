@@ -1,4 +1,5 @@
 import asyncio
+from datetime import timedelta
 from io import BytesIO
 
 from minio import Minio
@@ -61,7 +62,7 @@ class MinioClient:
                 self._client.presigned_get_object,
                 self._bucket,
                 key,
-                expires,
+                timedelta(seconds=expires),
             )
             return url
         except S3Error as e:

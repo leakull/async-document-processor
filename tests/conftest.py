@@ -69,26 +69,30 @@ async def client(db_session, test_user, auth_headers):
     mock_storage.get_presigned_url = AsyncMock(return_value="http://minio.local/test")
     mock_storage.delete_file = AsyncMock()
 
-    from src.main import create_app
-    app = create_app()
+    with patch("src.documents.rate_limiter.rate_limiter") as mock_rl:
+        mock_rl.is_allowed = AsyncMock(return_value=True)
+        mock_rl._window = 60
 
-    async def override_get_db():
-        yield db_session
+        from src.main import create_app
+        app = create_app()
 
-    async def override_get_storage():
-        return mock_storage
+        async def override_get_db():
+            yield db_session
 
-    async def override_get_user_service():
-        repo = UserRepository(db_session)
-        return UserService(repo)
+        async def override_get_storage():
+            return mock_storage
 
-    app.dependency_overrides[get_db] = override_get_db
-    app.dependency_overrides[get_storage] = override_get_storage
-    app.dependency_overrides[get_user_service] = override_get_user_service
+        async def override_get_user_service():
+            repo = UserRepository(db_session)
+            return UserService(repo)
 
-    transport = ASGITransport(app=app)
-    async with AsyncClient(transport=transport, base_url="http://test") as ac:
-        yield ac
+        app.dependency_overrides[get_db] = override_get_db
+        app.dependency_overrides[get_storage] = override_get_storage
+        app.dependency_overrides[get_user_service] = override_get_user_service
+
+        transport = ASGITransport(app=app)
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            yield ac
 
 
 @pytest_asyncio.fixture

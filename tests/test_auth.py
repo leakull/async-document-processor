@@ -125,21 +125,26 @@ async def test_user_service_login_wrong_password(db_session):
 async def test_user_service_refresh_token(db_session):
     from src.auth.repository import UserRepository
     repo = UserRepository(db_session)
-    service = UserService(repo)
 
-    from src.auth.schemas import UserCreate, UserLogin
-    reg_data = UserCreate(email="test@test.com", username="testuser", password="password123")
-    await service.register(reg_data)
+    with patch("src.auth.service.token_blacklist") as mock_blacklist:
+        mock_blacklist.is_blacklisted = AsyncMock(return_value=False)
+        mock_blacklist.add = AsyncMock()
 
-    login_data = UserLogin(username="testuser", password="password123")
-    token = await service.login(login_data)
+        service = UserService(repo)
 
-    new_token = await service.refresh_token(token.refresh_token)
-    assert new_token.access_token
-    assert new_token.refresh_token
-    payload = decode_refresh_token(new_token.refresh_token)
-    assert payload is not None
-    assert payload["type"] == "refresh"
+        from src.auth.schemas import UserCreate, UserLogin
+        reg_data = UserCreate(email="test@test.com", username="testuser", password="password123")
+        await service.register(reg_data)
+
+        login_data = UserLogin(username="testuser", password="password123")
+        token = await service.login(login_data)
+
+        new_token = await service.refresh_token(token.refresh_token)
+        assert new_token.access_token
+        assert new_token.refresh_token
+        payload = decode_refresh_token(new_token.refresh_token)
+        assert payload is not None
+        assert payload["type"] == "refresh"
 
 
 async def test_user_service_refresh_invalid_token(db_session):
