@@ -1,0 +1,125 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Documents Uploaded",
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "documents_uploaded_total", "legendFormat": "Uploaded" }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Documents Processed",
+      "gridPos": { "h": 4, "w": 4, "x": 4, "y": 0 },
+      "targets": [
+        { "expr": "sum(documents_processed_total)", "legendFormat": "Processed" }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Error Rate",
+      "gridPos": { "h": 4, "w": 4, "x": 8, "y": 0 },
+      "targets": [
+        { "expr": "documents_processed_total{status=\"FAILED\"}", "legendFormat": "Failed" }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Active Processing",
+      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 0 },
+      "targets": [
+        { "expr": "documents_active_processing", "legendFormat": "Active" }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Cache Hit Rate",
+      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 0 },
+      "targets": [
+        { "expr": "rate(cache_hits_total[5m]) / (rate(cache_hits_total[5m]) + rate(cache_misses_total[5m])) * 100", "legendFormat": "Hit Rate %" }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Rate Limit Blocks",
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 0 },
+      "targets": [
+        { "expr": "sum(rate(rate_limit_blocks_total[5m]))", "legendFormat": "Blocks/min" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "HTTP Request Duration (p95/p50)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))", "legendFormat": "p95" },
+        { "expr": "histogram_quantile(0.50, rate(http_request_duration_seconds_bucket[5m]))", "legendFormat": "p50" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "HTTP Requests by Status",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "targets": [
+        { "expr": "sum by (status_code) (rate(http_requests_total[5m]))", "legendFormat": "{{status_code}}" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Pipeline Duration by Stage",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, rate(pipeline_duration_seconds_bucket[5m])) by (stage)", "legendFormat": "{{stage}} p95" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Upload Rate",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 },
+      "targets": [
+        { "expr": "rate(documents_uploaded_total[5m])", "legendFormat": "uploads/sec" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Auth Metrics",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 20 },
+      "targets": [
+        { "expr": "rate(auth_login_success_total[5m])", "legendFormat": "Login Success" },
+        { "expr": "rate(auth_login_failed_total[5m])", "legendFormat": "Login Failed" },
+        { "expr": "rate(auth_token_refresh_total[5m])", "legendFormat": "Token Refresh" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Cache Performance",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 20 },
+      "targets": [
+        { "expr": "rate(cache_hits_total[5m])", "legendFormat": "Cache Hits" },
+        { "expr": "rate(cache_misses_total[5m])", "legendFormat": "Cache Misses" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "In-Flight Requests",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 28 },
+      "targets": [
+        { "expr": "sum(http_requests_in_progress)", "legendFormat": "Total In-Flight" }
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": ["document-pipeline"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "title": "Document Pipeline Dashboard",
+  "uid": "doc-pipeline-1",
+  "version": 1
+}
