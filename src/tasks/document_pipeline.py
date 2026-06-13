@@ -4,13 +4,13 @@ import time
 import uuid
 
 import structlog
-from celery import chord, chain, group
+from celery import chain, chord, group
 from sqlalchemy import select
 
 from src.config import settings
-from src.database import async_session, Base
+from src.database import async_session
 from src.logging_config import task_id_var
-from src.monitoring.metrics import DOCUMENTS_PROCESSED, PIPELINE_DURATION, ACTIVE_PROCESSING
+from src.monitoring.metrics import ACTIVE_PROCESSING, DOCUMENTS_PROCESSED, PIPELINE_DURATION
 from src.tasks.celery_app import celery_app
 from src.tasks.events import publish_status
 
@@ -26,8 +26,8 @@ async def _async_log_processing(doc_id: str, stage: str, message: str):
 
 
 async def _async_update_status(doc_id: str, status: str):
-    from src.documents.models import Document
     from src.documents.enums import DocumentStatus
+    from src.documents.models import Document
     async with async_session() as session:
         result = await session.execute(select(Document).where(Document.id == uuid.UUID(doc_id)))
         doc = result.scalar_one_or_none()
@@ -37,8 +37,8 @@ async def _async_update_status(doc_id: str, status: str):
 
 
 async def _async_update_result(doc_id: str, result_key: str):
-    from src.documents.models import Document
     from src.documents.enums import DocumentStatus
+    from src.documents.models import Document
     async with async_session() as session:
         result = await session.execute(select(Document).where(Document.id == uuid.UUID(doc_id)))
         doc = result.scalar_one_or_none()

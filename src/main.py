@@ -1,21 +1,22 @@
-import signal
-import uuid
 import time
+import uuid
 from contextlib import asynccontextmanager
 
 import structlog
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from prometheus_client import make_asgi_app
 
-from src.config import settings
-from src.database import init_db, close_db
-from src.exceptions import AppException, app_exception_handler
-from src.documents.router import router as documents_router
 from src.auth.router import router as auth_router
-from src.logging_config import setup_logging, request_id_var
+from src.config import settings
+from src.database import close_db, init_db
+from src.documents.router import router as documents_router
+from src.exceptions import AppException, app_exception_handler
+from src.logging_config import request_id_var, setup_logging
 from src.monitoring.metrics import (
-    HTTP_REQUEST_DURATION, HTTP_REQUESTS_TOTAL, HTTP_REQUESTS_IN_PROGRESS,
+    HTTP_REQUEST_DURATION,
+    HTTP_REQUESTS_IN_PROGRESS,
+    HTTP_REQUESTS_TOTAL,
 )
 from src.security import SecurityHeadersMiddleware
 
@@ -83,7 +84,7 @@ def create_app() -> FastAPI:
         start = time.time()
         try:
             response = await call_next(request)
-        except Exception as exc:
+        except Exception:
             duration = time.time() - start
             status_code = 500
             HTTP_REQUEST_DURATION.labels(method=method, endpoint=path, status_code=str(status_code)).observe(duration)
@@ -124,6 +125,7 @@ def create_app() -> FastAPI:
 
         try:
             from sqlalchemy import text
+
             from src.database import engine
             async with engine.connect() as conn:
                 await conn.execute(text("SELECT 1"))

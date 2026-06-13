@@ -1,4 +1,4 @@
-from fastapi import UploadFile, Depends
+from fastapi import UploadFile
 
 from src.config import settings
 from src.documents.exceptions import FileTooLargeException

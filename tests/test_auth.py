@@ -1,15 +1,18 @@
 import uuid
-from unittest.mock import patch, AsyncMock
+from unittest.mock import AsyncMock, patch
 
 import pytest
 
+from src.auth.exceptions import InvalidCredentialsException, UserAlreadyExistsException, UserNotFoundException
 from src.auth.jwt import (
-    get_password_hash, verify_password,
-    create_access_token, decode_access_token,
-    create_refresh_token, decode_refresh_token,
+    create_access_token,
+    create_refresh_token,
+    decode_access_token,
+    decode_refresh_token,
+    get_password_hash,
+    verify_password,
 )
 from src.auth.service import UserService
-from src.auth.exceptions import UserNotFoundException, InvalidCredentialsException, UserAlreadyExistsException
 
 pytestmark = pytest.mark.asyncio
 

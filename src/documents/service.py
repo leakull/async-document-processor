@@ -1,5 +1,5 @@
-import uuid
 import json
+import uuid
 from typing import Callable
 
 from fastapi import UploadFile
@@ -33,7 +33,7 @@ class DocumentService:
         doc = await self._repo.create(filename=filename, original_file_key=file_key)
         await self._repo._session.commit()
 
-        await cache.delete_pattern(f"doc:*")
+        await cache.delete_pattern("doc:*")
 
         if dispatch_pipeline:
             dispatch_pipeline(str(doc.id))
@@ -113,7 +113,7 @@ class DocumentService:
         await self._repo._session.commit()
         await cache.delete(f"doc:{doc_id}")
         await cache.delete(f"doc:{doc_id}:urls")
-        await cache.delete_pattern(f"doc:*")
+        await cache.delete_pattern("doc:*")
 
     async def list_documents(self, page: int = 1, size: int = 20) -> list[Document]:
         return await self._repo.list_documents(page=page, size=size)

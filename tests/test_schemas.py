@@ -1,8 +1,6 @@
 import uuid
 from datetime import datetime, timezone
 
-import pytest
-
 from src.documents.enums import DocumentStatus
 from src.documents.schemas import (
     DocumentResponse,

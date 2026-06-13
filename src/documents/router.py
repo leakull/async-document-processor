@@ -1,9 +1,11 @@
-import uuid
 
 import structlog
-from fastapi import APIRouter, Depends, Request, UploadFile
+from fastapi import APIRouter, Depends, UploadFile
 from sse_starlette.sse import EventSourceResponse
 
+from src.auth.dependencies import get_current_user
+from src.auth.models import User
+from src.config import settings
 from src.documents.dependencies import get_document_by_id, get_document_service
 from src.documents.models import Document
 from src.documents.rate_limiter import check_user_rate_limit
@@ -11,9 +13,6 @@ from src.documents.schemas import DocumentResponse, DocumentUploadResponse, Proc
 from src.documents.service import DocumentService
 from src.documents.validators import validate_file_size
 from src.monitoring.metrics import DOCUMENTS_UPLOADED
-from src.auth.dependencies import get_current_user
-from src.auth.models import User
-from src.config import settings
 
 logger = structlog.get_logger()
 router = APIRouter(prefix="/documents", tags=["documents"])

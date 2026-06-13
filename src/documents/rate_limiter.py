@@ -1,7 +1,7 @@
 import time
 
 import redis.asyncio as aioredis
-from fastapi import Request, HTTPException
+from fastapi import HTTPException, Request
 
 from src.config import settings
 

@@ -1,12 +1,10 @@
-import io
-import time
-from unittest.mock import patch, AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from src.documents.exceptions import FileTooLargeException, RateLimitExceededException
-from src.documents.validators import validate_file_size
+from src.documents.exceptions import FileTooLargeException
 from src.documents.rate_limiter import RateLimiter, check_rate_limit
+from src.documents.validators import validate_file_size
 
 pytestmark = pytest.mark.asyncio
 

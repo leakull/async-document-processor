@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 
 from src.auth.dependencies import get_current_user, get_user_service
 from src.auth.models import User
-from src.auth.schemas import UserCreate, UserLogin, UserResponse, Token, RefreshTokenRequest
+from src.auth.schemas import RefreshTokenRequest, Token, UserCreate, UserLogin, UserResponse
 from src.auth.service import UserService
 
 router = APIRouter(prefix="/auth", tags=["auth"])

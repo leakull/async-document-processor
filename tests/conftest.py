@@ -1,20 +1,18 @@
 import asyncio
-import uuid
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, patch
 
 import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from src.database import Base, get_db
-from src.documents.dependencies import get_document_service, get_storage
-from src.storage.client import MinioClient
-from src.auth.jwt import create_access_token, get_password_hash
 from src.auth.dependencies import get_user_service
-from src.auth.models import User
+from src.auth.jwt import create_access_token, get_password_hash
 from src.auth.repository import UserRepository
 from src.auth.service import UserService
+from src.database import Base, get_db
+from src.documents.dependencies import get_storage
+from src.storage.client import MinioClient
 
 TEST_DB_URL = "sqlite+aiosqlite:///./test.db"
 test_engine = create_async_engine(TEST_DB_URL, echo=False)

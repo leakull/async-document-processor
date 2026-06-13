@@ -1,9 +1,8 @@
-import uuid
-from unittest.mock import patch, AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from src.cache import RedisCache, cache
+from src.cache import RedisCache
 
 pytestmark = pytest.mark.asyncio
 

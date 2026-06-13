@@ -1,5 +1,4 @@
 import pytest
-from httpx import ASGITransport, AsyncClient
 
 pytestmark = pytest.mark.asyncio
 

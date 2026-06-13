@@ -1,4 +1,3 @@
-import pytest
 
 from src.logging_config import add_context_vars, request_id_var, setup_logging, task_id_var
 
