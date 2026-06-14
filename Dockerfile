@@ -24,9 +24,6 @@ COPY --from=builder /install /usr/local
 COPY src/ ./src/
 COPY alembic.ini ./
 COPY alembic/ ./alembic/
-COPY scripts/ ./scripts/
-
-RUN chmod +x scripts/*.sh
 
 EXPOSE 8000
 
